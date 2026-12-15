@@ -1,217 +1,306 @@
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Personal portfolio website built with Python Flask and prepared for Azure App Service CI/CD deployment.">
-  <title>Your Name | Portfolio</title>
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
-</head>
-<body>
-  <a class="skip-link" href="#main-content">Skip to main content</a>
+{% extends "base.html" %}
 
-  <header class="site-header">
-    <div class="header-inner">
-      <a class="brand" href="{{ url_for('home') }}">YourName<span>.</span></a>
-      <button
-        type="button"
-        class="nav-toggle"
-        aria-expanded="false"
-        aria-controls="primary-nav"
-        aria-label="Toggle navigation menu"
-      >
-        <span class="nav-toggle-bar"></span>
-        <span class="nav-toggle-bar"></span>
-        <span class="nav-toggle-bar"></span>
-      </button>
-      <nav id="primary-nav" class="primary-nav" aria-label="Main navigation">
-        <a href="#about">About</a>
-        <a href="#education">Education</a>
-        <a href="#skills">Skills</a>
-        <a href="#projects">Projects</a>
-        <a href="#experience">Experience</a>
-        <a href="#contact">Contact</a>
-      </nav>
-    </div>
-  </header>
+{% block title %}{{ profile.name }} | Software Engineer &amp; AI Systems{% endblock %}
 
-  <main id="main-content">
-    <section class="hero" aria-labelledby="hero-title">
-      <p class="eyebrow">PERSONAL PORTFOLIO</p>
-      <h1 id="hero-title">Hello, I'm <span>Your Name.</span></h1>
-      <p class="intro">
-        A Computer Science student and aspiring software developer focused on building clean web applications
-        with Python, Flask, and automated cloud deployment pipelines.
-      </p>
+{% block content %}
+<section class="band-dark hero-band" aria-labelledby="hero-title">
+  <div class="container hero-grid">
+    <div>
+      <p class="hero-positioning">{{ profile.positioning }}</p>
+      <h1 id="hero-title" class="hero-title">{{ profile.headline }}</h1>
+      <p class="hero-intro">{{ profile.intro }}</p>
+
       <div class="hero-actions">
-        <a class="button" href="#projects">Explore my work</a>
-        <a class="button button-secondary" href="#contact">Get in touch</a>
+        <a class="button button-primary" href="#projects">Explore My Work</a>
+        <a class="button button-outline-dark" href="#contact">Contact Me</a>
       </div>
-    </section>
 
-    <section id="about" class="section" aria-labelledby="about-title">
-      <p class="eyebrow">A LITTLE ABOUT ME</p>
-      <h2 id="about-title">About Me</h2>
-      <p>
-        Replace this paragraph with a concise introduction about your academic background, what you enjoy building,
-        and the software engineering or cloud roles you are preparing for.
-      </p>
-      <p>
-        This portfolio application is part of a university semester project demonstrating automated testing and
-        continuous deployment to Microsoft Azure App Service using GitHub Actions.
-      </p>
-    </section>
-
-    <section id="education" class="section" aria-labelledby="education-title">
-      <p class="eyebrow">ACADEMIC BACKGROUND</p>
-      <h2 id="education-title">Education</h2>
-      <div class="entry-list">
-        <article class="entry-card">
-          <div class="entry-header">
-            <div>
-              <h3>Bachelor of Science in Computer Science</h3>
-              <p class="entry-org">Your University Name</p>
-            </div>
-            <span class="entry-date">2023 &ndash; 2027 (Expected)</span>
-          </div>
-          <p class="entry-desc">
-            Relevant coursework: Web Application Development, Cloud Computing, Software Engineering,
-            Computer Networks, and Database Systems.
-          </p>
-        </article>
-        <article class="entry-card">
-          <div class="entry-header">
-            <div>
-              <h3>Higher Secondary / Pre-University</h3>
-              <p class="entry-org">Your College or High School Name</p>
-            </div>
-            <span class="entry-date">2021 &ndash; 2023</span>
-          </div>
-          <p class="entry-desc">
-            Focus on Mathematics, Physics, and Computer Science fundamentals.
-          </p>
-        </article>
+      <div class="hero-links">
+        <a href="{{ profile.github_url }}" target="_blank" rel="noopener noreferrer">
+          GitHub / {{ profile.github_handle }} &rarr;
+        </a>
+        <a href="mailto:{{ profile.email }}">{{ profile.email }}</a>
       </div>
-    </section>
+    </div>
 
-    <section id="skills" class="section" aria-labelledby="skills-title">
-      <p class="eyebrow">WHAT I WORK WITH</p>
-      <h2 id="skills-title">Technical Skills</h2>
-      <div class="skills-groups">
-        <div class="skill-group">
-          <h3>Backend &amp; Programming</h3>
-          <div class="chips">
-            <span>Python</span>
-            <span>Flask</span>
-            <span>RESTful Routing</span>
-            <span>pytest</span>
-            <span>Gunicorn</span>
+    <aside class="spec-panel" aria-label="Technical profile summary">
+      <p class="spec-panel-title">Profile Overview</p>
+      <dl class="spec-list">
+        <div class="spec-item">
+          <dt>Education</dt>
+          <dd>B.S. Computer Science &mdash; {{ profile.institution }}</dd>
+        </div>
+        <div class="spec-item">
+          <dt>Location</dt>
+          <dd>{{ profile.location }}</dd>
+        </div>
+        <div class="spec-item">
+          <dt>Core Focus</dt>
+          <dd>Full-Stack Engineering, Multi-Agent AI, Quantitative Computing &amp; Cloud CI/CD</dd>
+        </div>
+        <div class="spec-item">
+          <dt>Primary Stack</dt>
+          <dd>Python, Flask, TypeScript, React / Next.js, PostgreSQL, Azure</dd>
+        </div>
+      </dl>
+    </aside>
+  </div>
+</section>
+
+<section id="about" class="band band-paper" aria-labelledby="about-title">
+  <div class="container">
+    <div class="section-header">
+      <p class="eyebrow">01 / About Me</p>
+      <h2 id="about-title">Understanding systems from first principles to production.</h2>
+    </div>
+
+    <div class="about-grid">
+      <div class="about-copy">
+        <p>
+          I am {{ profile.name }}, a Computer Science graduate from the
+          {{ profile.institution }} in Peshawar, Pakistan. My interest in technology began
+          with a simple curiosity: not just how to assemble interfaces with frameworks,
+          but how software, data, and infrastructure actually behave underneath.
+        </p>
+        <p>
+          That curiosity led me from foundational programming and relational database design
+          into full-stack web engineering with Python, Flask, React, and Next.js. Along the
+          way, I became increasingly drawn to intelligent systems — studying neural
+          architectures, natural language processing, and multi-agent workflows — as well
+          as quantitative computing, time-series analysis, and portfolio optimization.
+        </p>
+        <p>
+          I learn best by building practical systems end to end: defining the problem,
+          modeling the data, writing automated tests, and shipping through reproducible
+          CI/CD pipelines on platforms like Microsoft Azure App Service.
+        </p>
+      </div>
+
+      <aside class="about-aside" aria-label="Core engineering focus">
+        <h3>What Drives My Work</h3>
+        <ul class="focus-list">
+          <li>Understanding underlying architecture rather than treating tools as black boxes.</li>
+          <li>Designing clean relational schemas and predictable backend APIs.</li>
+          <li>Applying machine learning and statistical modeling to structured problems.</li>
+          <li>Connecting local development to automated testing and cloud deployment.</li>
+        </ul>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section id="journey" class="band band-beige" aria-labelledby="journey-title">
+  <div class="container">
+    <div class="section-header">
+      <p class="eyebrow">02 / Technical Journey</p>
+      <h2 id="journey-title">How my technical foundation evolved.</h2>
+      <p class="section-lead">
+        A progression across computer science fundamentals, application engineering,
+        intelligent systems, quantitative computing, and cloud delivery.
+      </p>
+    </div>
+
+    <div class="timeline">
+      {% for stage in journey %}
+      <article class="timeline-item">
+        <div class="timeline-meta">
+          <span class="timeline-phase">STAGE {{ stage.phase }}</span>
+          <span class="timeline-context">{{ stage.context }}</span>
+        </div>
+        <div class="timeline-content">
+          <h3>{{ stage.title }}</h3>
+          <p>{{ stage.summary }}</p>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section id="expertise" class="band band-paper" aria-labelledby="expertise-title">
+  <div class="container">
+    <div class="section-header">
+      <p class="eyebrow">03 / Technical Expertise</p>
+      <h2 id="expertise-title">Capabilities organized by engineering domain.</h2>
+      <p class="section-lead">
+        Tools, languages, and analytical methods spanning coursework, experiments, and
+        implemented software projects.
+      </p>
+    </div>
+
+    <div class="expertise-grid">
+      {% for cat in expertise %}
+      <article class="expertise-card">
+        <span class="expertise-code">{{ cat.code }}</span>
+        <h3>{{ cat.title }}</h3>
+        <p class="expertise-note">{{ cat.note }}</p>
+        <ul class="expertise-items">
+          {% for item in cat["items"] %}
+          <li>{{ item }}</li>
+          {% endfor %}
+        </ul>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section id="projects" class="band band-dark" aria-labelledby="projects-title">
+  <div class="container">
+    <div class="section-header">
+      <p class="eyebrow">04 / Featured Projects</p>
+      <h2 id="projects-title">Selected systems &amp; engineering case studies.</h2>
+      <p class="section-lead">
+        Each entry outlines the problem addressed, architectural choices, technology stack,
+        and honest implementation status.
+      </p>
+    </div>
+
+    <div class="projects-grid">
+      {% for project in featured_projects %}
+      <article class="project-card">
+        <div>
+          <div class="project-top">
+            <span class="project-num">CASE STUDY {{ project.number }}</span>
+            <span class="status-pill">{{ project.status }}</span>
+          </div>
+          <p class="project-category">{{ project.category }}</p>
+          <h3>{{ project.title }}</h3>
+          <p class="project-desc">{{ project.short_description }}</p>
+          <div class="tag-row">
+            {% for tech in project.stack %}
+            <span class="tag">{{ tech }}</span>
+            {% endfor %}
           </div>
         </div>
-        <div class="skill-group">
-          <h3>Frontend</h3>
-          <div class="chips">
-            <span>HTML5</span>
-            <span>CSS3</span>
-            <span>JavaScript</span>
-            <span>Responsive Design</span>
-            <span>Jinja2 Templates</span>
+
+        <div class="project-footer">
+          <a class="case-link" href="{{ url_for('project_detail', slug=project.slug) }}">
+            Read Case Study &rarr;
+          </a>
+          {% if project.github_url or project.live_url %}
+          <div class="hero-actions">
+            {% if project.github_url %}
+            <a class="repo-link" href="{{ project.github_url }}" target="_blank" rel="noopener noreferrer">
+              GitHub Repo
+            </a>
+            {% endif %}
+            {% if project.live_url %}
+            <a class="repo-link" href="{{ project.live_url }}" target="_blank" rel="noopener noreferrer">
+              Live Site
+            </a>
+            {% endif %}
           </div>
+          {% endif %}
         </div>
-        <div class="skill-group">
-          <h3>Tools &amp; DevOps</h3>
-          <div class="chips">
-            <span>Git</span>
-            <span>GitHub</span>
-            <span>GitHub Actions</span>
-            <span>Microsoft Azure App Service</span>
-            <span>VS Code / Antigravity</span>
-          </div>
-        </div>
-      </div>
-    </section>
+      </article>
+      {% endfor %}
+    </div>
 
-    <section id="projects" class="section" aria-labelledby="projects-title">
-      <p class="eyebrow">SELECTED WORK</p>
-      <h2 id="projects-title">Projects</h2>
-      <div class="project-grid">
-        <article class="project-card">
-          <h3>Azure Flask Portfolio CI/CD</h3>
-          <p>
-            Personal portfolio built with Python Flask and pytest, configured with a GitHub Actions workflow
-            for automated testing and deployment to Azure App Service.
-          </p>
-          <p class="project-tech">Python &middot; Flask &middot; GitHub Actions &middot; Azure</p>
-        </article>
-        <article class="project-card">
-          <h3>Project Two Title</h3>
-          <p>
-            Replace this with a brief description of another academic or personal project, the problem it solves,
-            and your role.
-          </p>
-          <p class="project-tech">HTML5 &middot; CSS3 &middot; JavaScript</p>
-        </article>
-        <article class="project-card">
-          <h3>Project Three Title</h3>
-          <p>
-            Replace this with a brief description of a third project, highlighting key technical concepts or tools
-            you practiced.
-          </p>
-          <p class="project-tech">Python &middot; CLI &middot; Testing</p>
-        </article>
-      </div>
-    </section>
-
-    <section id="experience" class="section" aria-labelledby="experience-title">
-      <p class="eyebrow">PRACTICAL LEARNING</p>
-      <h2 id="experience-title">Experience &amp; Certifications</h2>
-      <div class="entry-list">
-        <article class="entry-card">
-          <div class="entry-header">
-            <div>
-              <h3>Cloud &amp; DevOps Semester Project</h3>
-              <p class="entry-org">University Lab / Independent Study</p>
+    {% if supporting_projects %}
+    <div class="supporting-wrap">
+      <h3 class="supporting-heading">Additional Database &amp; Management Systems</h3>
+      <div class="supporting-grid">
+        {% for project in supporting_projects %}
+        <article class="supporting-card">
+          <div>
+            <div class="project-top">
+              <span class="project-num">PROJECT {{ project.number }}</span>
+              <span class="status-pill">{{ project.status }}</span>
             </div>
-            <span class="entry-date">2026</span>
+            <h4>{{ project.title }}</h4>
+            <p>{{ project.short_description }}</p>
           </div>
-          <p class="entry-desc">
-            Designed a maintainable Flask web application, wrote automated pytest checks, and prepared
-            a CI/CD deployment pipeline using GitHub Actions and Gunicorn.
-          </p>
-        </article>
-        <article class="entry-card">
-          <div class="entry-header">
-            <div>
-              <h3>Certification or Workshop Placeholder</h3>
-              <p class="entry-org">Issuing Organization (e.g., Microsoft Learn / Coursera)</p>
-            </div>
-            <span class="entry-date">2025</span>
+          <div class="project-footer">
+            <a class="case-link" href="{{ url_for('project_detail', slug=project.slug) }}">
+              View Details &rarr;
+            </a>
           </div>
-          <p class="entry-desc">
-            Replace with a relevant certification, hackathon, or internship experience you have completed.
-          </p>
         </article>
+        {% endfor %}
       </div>
-    </section>
+    </div>
+    {% endif %}
+  </div>
+</section>
 
-    <section id="contact" class="section contact" aria-labelledby="contact-title">
-      <p class="eyebrow">GET IN TOUCH</p>
-      <h2 id="contact-title">Contact</h2>
-      <p>
-        Replace the example email and profile links below with your own public contact details.
+<section id="research" class="band band-beige" aria-labelledby="research-title">
+  <div class="container">
+    <div class="section-header">
+      <p class="eyebrow">05 / Research &amp; Exploration</p>
+      <h2 id="research-title">Areas of ongoing study and experimentation.</h2>
+      <p class="section-lead">
+        Distinguishing between subjects studied, techniques experimented with, and
+        concepts applied in software projects.
       </p>
-      <a class="contact-email" href="mailto:your.email@example.com">your.email@example.com</a>
-      <div class="social-links">
-        <a href="https://github.com/" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    </div>
+
+    <div class="research-grid">
+      {% for topic in research %}
+      <article class="research-card">
+        <span class="research-label">{{ topic.label }}</span>
+        <h3>{{ topic.area }}</h3>
+        <p>{{ topic.summary }}</p>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section id="approach" class="band band-paper" aria-labelledby="approach-title">
+  <div class="container">
+    <div class="section-header">
+      <p class="eyebrow">06 / Engineering Approach</p>
+      <h2 id="approach-title">How I take a problem from idea to verified deployment.</h2>
+      <p class="section-lead">
+        A structured workflow focused on clarity, incremental verification, and
+        maintainable architecture.
+      </p>
+    </div>
+
+    <div class="principles-grid">
+      {% for item in principles %}
+      <article class="principle-card">
+        <div class="principle-step">{{ item.step }}</div>
+        <h3>{{ item.title }}</h3>
+        <p>{{ item.detail }}</p>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="band band-forest" aria-labelledby="contact-title">
+  <div class="container contact-grid">
+    <div>
+      <p class="eyebrow">07 / Contact</p>
+      <h2 id="contact-title">Open to software engineering, AI, and cloud opportunities.</h2>
+      <p class="section-lead">
+        If you would like to discuss software engineering roles, technical projects, or
+        collaboration, feel free to reach out directly via email or GitHub.
+      </p>
+    </div>
+
+    <div class="contact-panel">
+      <div class="contact-row">
+        <span class="contact-label">Email</span>
+        <a class="contact-value" href="mailto:{{ profile.email }}">{{ profile.email }}</a>
       </div>
-    </section>
-  </main>
-
-  <footer>
-    <p>&copy; <span id="year">2026</span> Your Name. Built with Python &amp; Flask.</p>
-  </footer>
-
-  <script src="{{ url_for('static', filename='js/main.js') }}" defer></script>
-</body>
-</html>
+      <div class="contact-row">
+        <span class="contact-label">GitHub</span>
+        <a class="contact-value" href="{{ profile.github_url }}" target="_blank" rel="noopener noreferrer">
+          {{ profile.github_url }}
+        </a>
+      </div>
+      {% if profile.linkedin_url %}
+      <div class="contact-row">
+        <span class="contact-label">LinkedIn</span>
+        <a class="contact-value" href="{{ profile.linkedin_url }}" target="_blank" rel="noopener noreferrer">
+          {{ profile.linkedin_url }}
+        </a>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</section>
+{% endblock %}

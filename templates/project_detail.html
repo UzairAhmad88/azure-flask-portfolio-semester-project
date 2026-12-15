@@ -1,0 +1,138 @@
+{% extends "base.html" %}
+
+{% block meta_description %}{{ project.title }} — {{ project.subtitle }}{% endblock %}
+{% block title %}{{ project.title }} | {{ profile.name }}{% endblock %}
+
+{% block content %}
+<section class="band-dark hero-band" aria-labelledby="case-title">
+  <div class="container">
+    <a class="breadcrumb" href="{{ url_for('home') }}#projects">&larr; Back to all projects</a>
+    <p class="eyebrow">CASE STUDY {{ project.number }} &middot; {{ project.category }}</p>
+    <h1 id="case-title" class="case-hero-title">{{ project.title }}</h1>
+    <p class="case-subtitle">{{ project.subtitle }}</p>
+
+    <div class="case-meta-grid">
+      <div class="spec-item">
+        <dt>Implementation Status</dt>
+        <dd>{{ project.status }}</dd>
+      </div>
+      <div class="spec-item">
+        <dt>Role</dt>
+        <dd>Architecture &amp; Development</dd>
+      </div>
+      {% if project.github_url %}
+      <div class="spec-item">
+        <dt>Repository</dt>
+        <dd>
+          <a class="case-link" href="{{ project.github_url }}" target="_blank" rel="noopener noreferrer">
+            View on GitHub &rarr;
+          </a>
+        </dd>
+      </div>
+      {% endif %}
+      {% if project.live_url %}
+      <div class="spec-item">
+        <dt>Live Deployment</dt>
+        <dd>
+          <a class="case-link" href="{{ project.live_url }}" target="_blank" rel="noopener noreferrer">
+            Open Live Site &rarr;
+          </a>
+        </dd>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+<section class="band band-paper">
+  <div class="container">
+    <div class="case-layout">
+      <div>
+        <div class="case-block">
+          <h2>Problem Statement</h2>
+          <p>{{ project.problem }}</p>
+        </div>
+
+        <div class="case-block">
+          <h2>Role &amp; Contribution</h2>
+          <p>{{ project.role }}</p>
+        </div>
+
+        <div class="case-block">
+          <h2>Key Engineering Decisions</h2>
+          <ul class="case-list">
+            {% for decision in project.architecture_decisions %}
+            <li>{{ decision }}</li>
+            {% endfor %}
+          </ul>
+        </div>
+
+        <div class="case-block">
+          <h2>Implemented vs. Planned Scope</h2>
+          <ul class="case-list">
+            {% for item in project.implemented_vs_planned.implemented %}
+            <li><strong>Implemented / Defined:</strong> {{ item }}</li>
+            {% endfor %}
+            {% for item in project.implemented_vs_planned.planned %}
+            <li><strong>Planned / Next:</strong> {{ item }}</li>
+            {% endfor %}
+          </ul>
+        </div>
+
+        <div class="case-block">
+          <h2>What I Learned</h2>
+          <p>{{ project.learned }}</p>
+        </div>
+      </div>
+
+      <aside class="case-sidebar" aria-label="Project technical summary">
+        <div>
+          <h3>Technology Stack</h3>
+          <div class="tag-row">
+            {% for tech in project.stack %}
+            <span class="tag-light">{{ tech }}</span>
+            {% endfor %}
+          </div>
+        </div>
+
+        <div>
+          <h3>Overview</h3>
+          <p class="expertise-note">{{ project.short_description }}</p>
+        </div>
+
+        {% if project.github_url or project.live_url %}
+        <div class="hero-actions">
+          {% if project.github_url %}
+          <a class="button button-pine" href="{{ project.github_url }}" target="_blank" rel="noopener noreferrer">
+            Inspect Repository &rarr;
+          </a>
+          {% endif %}
+          {% if project.live_url %}
+          <a class="button button-primary" href="{{ project.live_url }}" target="_blank" rel="noopener noreferrer">
+            Open Live Site &rarr;
+          </a>
+          {% endif %}
+        </div>
+        {% endif %}
+      </aside>
+    </div>
+
+    <nav class="case-nav" aria-label="Project navigation">
+      <div>
+        {% if prev_project %}
+        <a href="{{ url_for('project_detail', slug=prev_project.slug) }}">
+          &larr; {{ prev_project.number }}. {{ prev_project.title }}
+        </a>
+        {% endif %}
+      </div>
+      <div>
+        {% if next_project %}
+        <a href="{{ url_for('project_detail', slug=next_project.slug) }}">
+          {{ next_project.number }}. {{ next_project.title }} &rarr;
+        </a>
+        {% endif %}
+      </div>
+    </nav>
+  </div>
+</section>
+{% endblock %}

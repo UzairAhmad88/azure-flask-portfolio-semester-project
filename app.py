@@ -1,13 +1,58 @@
 import os
-from flask import Flask, render_template
+from flask import Flask, abort, render_template
+
+from portfolio_data import (
+    ENGINEERING_PRINCIPLES,
+    EXPERTISE_CATEGORIES,
+    JOURNEY_STAGES,
+    PROFILE,
+    PROJECTS,
+    RESEARCH_INTERESTS,
+    get_project_by_slug,
+)
 
 app = Flask(__name__)
+
+
+@app.context_processor
+def inject_profile():
+    """Make profile metadata available across all templates (including error pages)."""
+    return {"profile": PROFILE}
 
 
 @app.route("/")
 def home():
     """Render the personal portfolio homepage."""
-    return render_template("index.html")
+    featured_projects = [p for p in PROJECTS if p["tier"] == "featured"]
+    supporting_projects = [p for p in PROJECTS if p["tier"] == "supporting"]
+    return render_template(
+        "index.html",
+        journey=JOURNEY_STAGES,
+        expertise=EXPERTISE_CATEGORIES,
+        featured_projects=featured_projects,
+        supporting_projects=supporting_projects,
+        research=RESEARCH_INTERESTS,
+        principles=ENGINEERING_PRINCIPLES,
+    )
+
+
+@app.route("/projects/<slug>")
+def project_detail(slug):
+    """Render an individual project case-study page."""
+    project = get_project_by_slug(slug)
+    if project is None:
+        abort(404)
+
+    current_index = PROJECTS.index(project)
+    prev_project = PROJECTS[current_index - 1] if current_index > 0 else None
+    next_project = PROJECTS[current_index + 1] if current_index < len(PROJECTS) - 1 else None
+
+    return render_template(
+        "project_detail.html",
+        project=project,
+        prev_project=prev_project,
+        next_project=next_project,
+    )
 
 
 @app.route("/health")
